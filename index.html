@@ -139,6 +139,16 @@
   .phone-mock.center { width: 230px; margin-bottom: 0; }
   .phone-mock.side { width: 185px; margin-bottom: 20px; opacity: 0.75; }
   .phone-mock img { width: 100%; display: block; }
+  .phone-mock video { width: 100%; display: block; aspect-ratio: 9 / 16; object-fit: cover; background: #111; }
+  .video-mock { position: relative; }
+  .phone-mock.center.video-mock { width: 260px; }
+  .sound-toggle {
+    position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+    background: rgba(17,13,26,0.8); color: #fff; border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 600;
+    letter-spacing: 0.5px; cursor: pointer; backdrop-filter: blur(6px);
+  }
+  .sound-toggle:hover { border-color: var(--gold, #D4AF37); }
 
   /* TAGLINE BAR */
   .tagline-bar {
@@ -408,8 +418,9 @@
         <div class="phone-mock side">
           <img src="screen1.png" alt="KOR3 splash screen" onerror="this.style.display='none';this.parentElement.style.background='#1A1A1A';this.parentElement.style.height='380px'">
         </div>
-        <div class="phone-mock center">
-          <img src="screen3.png" alt="KOR3 today tasks" onerror="this.style.display='none';this.parentElement.style.background='#1A1A1A';this.parentElement.style.height='460px'">
+        <div class="phone-mock center video-mock">
+          <video id="kor3-demo" src="kor3-demo.mp4" poster="kor3-demo-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="KOR3 app demo video"></video>
+          <button class="sound-toggle" id="kor3-sound" type="button" aria-label="Turn sound on">Tap for sound</button>
         </div>
         <div class="phone-mock side">
           <img src="screen5.png" alt="KOR3 tomorrow view" onerror="this.style.display='none';this.parentElement.style.background='#1A1A1A';this.parentElement.style.height='380px'">
@@ -771,5 +782,17 @@ window.addEventListener('load', () => {
 });
 </script>
 
+<script>
+(function(){
+  var v=document.getElementById('kor3-demo'), b=document.getElementById('kor3-sound');
+  if(!v||!b) return;
+  b.addEventListener('click', function(){
+    v.muted=!v.muted;
+    if(!v.muted){ v.currentTime=0; v.play(); }
+    b.textContent = v.muted ? 'Tap for sound' : 'Sound on';
+    b.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
+  });
+})();
+</script>
 </body>
 </html>
